@@ -38,3 +38,22 @@ $ ./clusterd.py -i 192.168.1.102 -a tomcat
 ```
 	
 As shown, clusterd will iterate over all fingerprints for the selected platform and provide the results.  If other flags were specified, then these would've been passed off for further processing.  clusterd aims to be highly configurable in its fingerprinting and interactions with the remote system.
+
+## Unique Features
+clusterd is unique in many ways, not only in its approach to server exploitation, but in some of its core features.  A brief rundown of some of these features is below:
+
+* The only framework aware of a platform's version
+
+  clusterd's core is built around recon and exploitation of platforms based upon the discovered version.    This version then can be used to deploy payloads or execute auxiliary modules.  JBoss, for example, was   particularly difficult to deploy to because it was never clear which deployment method worked with which   version.  clusterd has exhaustively been tested against many minor/major versions of JBoss, ensuring stability and dependability with version-specific deployments.
+
+* JBoss 7.x deployments
+
+  Currently, no other tool is capable of deploying WAR's to JBoss 7.x and up.  This is because gone are the days of jmx-console's and exposed JMXInvokerServlets.  7.x uses a new HTTP API using JSON messaging.  Deploying to this is still possible, and admittedly easier and more stable than before, but this interface will always require authentication.  No default credentials are enabled.
+
+* SMB hash retrieval 
+
+  clusterd features a unique methodology for forcing remote application servers to emit their encrypted NTLM hash.  This is performed by submitting an installation of a WAR containing a UNC path, which the server will then attempt to retrieve.  Because of the way in which Windows connects to remote shares/UNC paths, it will automatically attempt to negotiate an SMB connection, divulging its encrypted NTLM hash.  We use the standard nonce, 1122334455667788, to ease cracking of the hash.
+
+* Password brute forcing 
+
+  Many services, such as WebLogic, don't use basic HTTP auth, thereby eliminating the use of HTTP authentication brute forcers, such as Hydra or Medusa.  clusterd is fully capable of brute forcing authentication for all supported platforms using a provided wordlist and username.  Also included are many default credentials for these platforms, so clusterd may even be able to guess credentials without you even knowing.
