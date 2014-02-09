@@ -1,0 +1,159 @@
+What follows is an exhaustive breakdown of every flag currently supported.  These are listed as they appear in the help string.
+
+	    -i [ip address]       Server address
+
+Specifies the remote host to connect to and scan.  If a FQDN is given, clusterd will attempt to resolve this.  Currently only IPv4 addresses are accepted, but this may change over time.
+
+	     -iL [file]            Server list
+
+Specifies a file of IP addresses to load.  This should be a readable text file with IP addresses specified, one per line.  This list may contain FQDN's that will be resolved to their respective IP addresses.
+
+	     -p [port]             Server port
+
+The port that clusterd should specifically look for.  This option should be used if any of the platforms are running on non-default ports.  If the port option is not given, the default ports for each service will be checked.
+
+	    --proxy [proxy://server:port]
+
+Specify the proxy that all clusterd requests will go through.  Currently clusterd only supports HTTP and HTTPS proxies, but SOCKS support will be included once the Requests library merges it.  To specify an HTTP proxy, for example, one might enter: ````--proxy http://192.168.1.32:8080```.  All traffic sent from clusterd will then go through this proxy.
+
+	    --proxy-auth [username:password]
+
+If the specified proxy requires authentication, this option can be set.  This accepts credentials separated by a colon.
+
+	    --timeout [seconds]   Connection timeout [5s]
+
+Timeout for requests.  If you are testing a server over a VPN, you may want to bump this value up to give the remote host more time to respond.  The default setting is 5 seconds.
+
+	    --random-agent        Use a random User-Agent for requests
+
+When submitting HTTP requests, clusterd will, by default, use the Requests library User-Agent.  However, this flag can be specified which will randomly select a user agent from ./src/lib/user-agents.txt to use for all HTTP requests.
+
+		--ssl                 Force SSL	
+
+This enables SSL to the remote host, i.e. HTTP -> HTTPS.
+
+		-a [jboss|coldfusion|weblogic|tomcat]	Hint at remote host service
+
+By hinting at the remote platform to check for, clusterd will only check fingerprints for this specific platform.  Without it, all checks will be made until a valid fingerprint is found.
+
+		-o [windows|linux]    Hint at remote host OS
+
+By default, clusterd assumes the remote OS is Windows.  This setting is primarily important for auxiliary modules that may need to exploit LFI vulnerabilities, or for generating payloads.
+
+		-v [version]          Specific version to test
+
+This option will only check fingerprints whose version is matched by this string.  By default, all fingerprints are checked.  This can be specified with both a major version and with a major and minor.
+
+		--usr-auth [username:password]		Login credentials for service
+
+Specify credentials for the remote platform.  This is a colon delimited value of username:password.
+
+		--fingerprint         Fingerprint the remote system
+
+Fingerprint the platform's auxiliary modules against the remote host.  This will display which auxiliary modules are applicable to the discovered system.
+
+		--arch [x86|x64]      Specify remote OS architecture
+
+Specify the architecture of the remote host.  Primarily used for payload generation.
+
+		--deploy [file]       Deploy to the discovered service
+
+Deploy a local file to a remote host.  This setting accepts either a relative or absolute path to the file to deploy.
+
+		--deployer [deployer]	  Specify a deployer to use
+
+By default, clusterd will select the first deployer applicable to the discovered fingerprint.  However, if you need to use a specific deployer for any reason, this option will allow you to do that.  A full list of deployers and their names can be found using the ```--deploy-list``` flag.
+
+		--invoke              Invoke payload after deployment
+
+Once a payload has been deployed, you can automatically invoke the payload.  This is useful in scenarios where a reverse shell payload is deployed and the Metasploit handler has already been initialized.
+
+		-b [user]             Brute force credentials for user [admin]
+
+clusterd supports bruteforcing credentials.  By default, the default user used is admin.  This option supports setting a different user account name to brute force.
+
+		--wordlist [path]     Wordlist for brute forcing passwords
+
+This option accepts a relative or absolute path to a password list, one per line, for use in brute forcing credentials on a remote platform.  This will only be invoked once clusterd encounters a scenario in which it cannot authenticate with default or user-provided credentials.
+
+		--jb-info             Dump host information
+
+For use on JBoss servers, this option will dump host and JVM information about the remote host.  This option will require valid credentials if the jmx-console is locked down.  An example of this run can be seen below:
+
+``` 
+ [2014-02-07 11:38PM] Fingerprinting completed.
+ [2014-02-07 11:38PM] Attempting to retrieve JBoss info...
+ [2014-02-07 11:38PM] 	ActiveThreadCount: 49
+ [2014-02-07 11:38PM] 	OSArch: amd64
+ [2014-02-07 11:38PM] 	AvailableProcessors: 1
+ [2014-02-07 11:38PM] 	MaxMemory: 518979584
+ [2014-02-07 11:38PM] 	HostAddress: 192.168.1.102
+ [2014-02-07 11:38PM] 	JavaVersion: 1.7.0_45
+ [2014-02-07 11:38PM] 	OSVersion: 6.1
+ [2014-02-07 11:38PM] 	TotalMemory: 129957888
+ [2014-02-07 11:38PM] 	JavaVendor: Oracle Corporation
+ [2014-02-07 11:38PM] 	ActiveThreadGroupCount: 7
+ [2014-02-07 11:38PM] 	FreeMemory: 64368296
+ [2014-02-07 11:38PM] 	OSName: Windows 7
+ [2014-02-07 11:38PM] 	HostName: bryan-PC
+ [2014-02-07 11:38PM] 	JavaVMVersion: 24.45-b08
+ [2014-02-07 11:38PM] 	JavaVMVendor: Oracle Corporation
+ [2014-02-07 11:38PM] 	JavaVMName: Java HotSpot(TM) 64-Bit Server VM
+ [2014-02-07 11:38PM] Finished at 2014-02-07 11:38PM
+```
+
+		--jb-list             List deployed WARs
+
+List all deployed applications on the remote JBoss server.  This will require valid credentials if the jmx-console is locked down.
+
+		--jb-smb              Obtain SMB hash
+
+Using a clever UNC trick, this module will force the remote JBoss server to initiate a URL load of a UNC path (\\your-ip\path), thus forcing the remote host to send its encrypted NTLM hash.  clusterd supports obtaining both NTLMv1 and NTLMv2 hashes.  This option requires root/sudo privileges to run as clusterd instantiates a CIFS listener on port 445.
+
+	 	--cf-info             Dump host information
+
+Like ```--jb-info```, this module will fetch host information about the remote ColdFusion server.  This currently does not support the RDS bypass vulnerability, and thusly requires authentication.
+
+		--wl-info             Gather WebLogic info
+
+Like ```--jb-info```, this module will fetch host information about the remote Weblogic server.
+
+		--wl-list             List deployed apps
+
+List all deployed applications on the remote WebLogic server.  
+
+		--wl-smb              Obtain SMB hash
+
+This module works the same way as the ```--jb-smb``` module.
+
+		--tc-info             Gather Tomcat info
+
+Like ```--jb-info```, this module will fetch host information about the remote Tomcat server.
+
+		--tc-list             List deployed WARs
+
+List all deployed applications on the remote Tomcat server.
+
+		--tc-smb              Obtain SMB hash
+
+This module works the same way as the ```--jb-smb``` module.  Some of the older Tomcat instances have issues with UNC paths, so until that's resolved, only versions 5.5 and up are supported.
+
+		--deploy-list         List all available deployers
+
+List all deployers currently available in clusterd, along with what versions they're applicable to.  The format of the dump is: Interface (deployer name [supported versions])
+
+		--aux-list            List all available exploits
+
+List all auxiliary modules currently available in clusterd.  Some auxiliary modules, such as platform-specific vulnerabilities, do not show up under --help.  This is by design to prevent unnecessary clutter.
+
+		--gen-payload [host:port] for reverse connection 	Generate a reverse shell payload
+
+This flag can be used to generate a reverse shell payload.  Though limited, this flag can be used to quickly generate a reverse shell and deploy it to the remote server.  This flag uses [platform]/shell/reverse_tcp for Tomcat and JBoss, and java/jsp_shell_reverse_tcp for Coldfusion.  The required arguments are the host and port to send the connection to, where a listener should already be initialized.  The generated file will be named "shell.war" or "shell.jsp" and exist in the root clusterd directory.
+
+		-d                    Enable debug output
+
+Enables debugging output, such as HTTP request information, internal state information, and more.  There is currently only one level of debugging.
+
+		-l                    Log output to file [$time$_log.log]
+
+All output sent to stdout is also written into a timestamped file in the root clusterd directory.  If debugging is enabled, this output is also written to the file.
