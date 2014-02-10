@@ -19,6 +19,7 @@
       the coldfusion interface.
     - Fingerprints for older versions
     - Figure out how to implement the SMB hash retrieval method
+    - Implement the hash retrieval auxiliary module into the authentication process (especially for CF6)
 * Weblogic
     - Fingerprints for older versions
     - Need to test deployer against other versions
