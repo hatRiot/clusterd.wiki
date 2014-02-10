@@ -9,7 +9,11 @@
     - Several of the deployers that run serialized Java requests (bsh, webconsole invoker)
       don't currently support authentication.  Not sure what the bug is quite yet.
 * Coldfusion
-    - Deployers (all versions, multiple interfaces)
+    - Deployers
+          + Test task scheduler against older versions
+          + Add task scheduler for CF10 (404 page trigger)
+          + fckeditor deployer
+          + probe.cfm deployer
     - Other exploits, i.e. anything on exploit-db
     - Improve the RDP bypass, or turn it into a generic interface for executing functions in
       the coldfusion interface.
