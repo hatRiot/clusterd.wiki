@@ -11,7 +11,6 @@
 * Coldfusion
     - Deployers
           + Test task scheduler against older versions
-          + Add task scheduler for CF10 (404 page trigger)
           + fckeditor deployer
           + probe.cfm deployer
     - Other exploits, i.e. anything on exploit-db
