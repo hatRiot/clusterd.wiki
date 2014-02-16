@@ -60,7 +60,7 @@ Specify the architecture of the remote host.  Primarily used for payload generat
 
 Deploy a local file to a remote host.  This setting accepts either a relative or absolute path to the file to deploy.
 
-                --undeploy [context]  Undeploy file from server
+        --undeploy [context]  Undeploy file from server
 
 Undeploy the given app from the remote server.  This will attempt to invoke standardized undeployment functions, but some traces may still remain on the server until reboot, most notably in JBoss.  
 
