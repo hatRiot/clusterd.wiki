@@ -27,3 +27,7 @@
 * _WebLogic shows not supported, with debug message_```WebLogic libraries not found, disabling platform```
 
   Because of redistribution licensing with WebLogic, clusterd cannot provide the necessary libraries to deploy.  There is currently no web-only way to deploy, though that is being looked into.  The required WebLogic library, ```wlfullclient.jar``` can be found in the default installation of all WebLogic versions.
+
+* _Why won't_ ```--invoke``` _work with WebLogic?_
+
+  WebLogic 8.1 and above does not allow us to deploy exploded WAR's; this means that we must deploy them as Applications.  In this context, we do not have access to ```application.getRealPath```, a common function used to retrieve the working directory in which contains our payload.  I have yet to find a decent way to access the local path, outside of the ```Archived Real Path Enabled``` setting.
