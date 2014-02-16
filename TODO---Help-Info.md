@@ -22,7 +22,6 @@
 * Weblogic
     - Fingerprints for older versions
     - Need to test deployer against other versions
-    - Attempt to rewrite the deployer so we can avoid the need for Oracle libraries (target 0.2)
 
 ## Information
 * _WebLogic shows not supported, with debug message_```WebLogic libraries not found, disabling platform```
