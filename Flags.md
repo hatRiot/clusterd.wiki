@@ -60,6 +60,10 @@ Specify the architecture of the remote host.  Primarily used for payload generat
 
 Deploy a local file to a remote host.  This setting accepts either a relative or absolute path to the file to deploy.
 
+                --undeploy [context]  Undeploy file from server
+
+Undeploy the given app from the remote server.  This will attempt to invoke standardized undeployment functions, but some traces may still remain on the server until reboot, most notably in JBoss.  
+
 		--deployer [deployer]	  Specify a deployer to use
 
 By default, clusterd will select the first deployer applicable to the discovered fingerprint.  However, if you need to use a specific deployer for any reason, this option will allow you to do that.  A full list of deployers and their names can be found using the ```--deploy-list``` flag.
