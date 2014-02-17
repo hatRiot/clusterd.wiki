@@ -4,6 +4,7 @@
     - Undeployers (target 0.2)
     - Finish and test WebSphere (target unknown)
     - SOCKS proxy support (waiting on requests) (target unknown)
+    - Add Axis2 and Jenkins (target unknown)
 * JBoss
     - JMXInvokerServlet improvements
     - Several of the deployers that run serialized Java requests (bsh, webconsole invoker)
