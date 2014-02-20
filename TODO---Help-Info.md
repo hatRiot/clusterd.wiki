@@ -6,7 +6,6 @@
     - SOCKS proxy support (waiting on requests) (target unknown)
     - Add Axis2 and Jenkins (target unknown)
 * JBoss
-    - JMXInvokerServlet improvements
     - Several of the deployers that run serialized Java requests (bsh, webconsole invoker)
       don't currently support authentication.  Not sure what the bug is quite yet.
 * Coldfusion
