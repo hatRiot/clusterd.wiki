@@ -26,7 +26,7 @@
 ## Information
 * _WebLogic shows not supported, with debug message_```WebLogic libraries not found, disabling platform```
 
-  Because of redistribution licensing with WebLogic, clusterd cannot provide the necessary libraries to deploy.  There is currently no web-only way to deploy, though that is being looked into.  The required WebLogic library, ```wlfullclient.jar``` can be found in the default installation of all WebLogic versions.
+  You're likely running an old version of clusterd.  WebLogic modules have since been revamped to perform all actions through the web console, and not via the WebLogic libraries.  Please update your version of clusterd.
 
 * _Why won't_ ```--invoke``` _work with WebLogic?_
 
