@@ -15,8 +15,8 @@
           + probe.cfm deployer (target 0.2)
     - Other exploits, i.e. anything on exploit-db (target 0.2)
     - Improve the RDP bypass, or turn it into a generic interface for executing functions in
-      the coldfusion interface.
-    - Fingerprints for older versions
+      the coldfusion interface (target 0.2)
+    - Fingerprints for older versions (target 0.2)
     - Figure out how to implement the SMB hash retrieval method
     - Implement the hash retrieval auxiliary module into the authentication process (especially for CF6)
 * Weblogic
