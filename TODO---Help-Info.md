@@ -2,9 +2,11 @@
 * General
     - Payload obfuscator; primarily for WARs (target 0.3)
     - Undeployers (target 0.2)
-    - Finish and test WebSphere (target unknown)
     - SOCKS proxy support (waiting on requests) (target unknown)
-    - Add Axis2 and Jenkins (target unknown)
+    - Additional platforms:
+        + Axis2
+        + Jenkins
+        + WebSphere
 * JBoss
     - Several of the deployers that run serialized Java requests (bsh, webconsole invoker)
       don't currently support authentication.  Not sure what the bug is quite yet.
