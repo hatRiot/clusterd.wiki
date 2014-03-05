@@ -2,10 +2,10 @@
 * General
     - SOCKS proxy support (waiting on requests) (target unknown)
     - Additional platforms:
-        + Axis2
+        + Axis2 (target 0.3)
         + Jenkins
         + WebSphere
-        + Railo
+        + Railo (target 0.3)
 * JBoss
     - Several of the deployers that run serialized Java requests (bsh, webconsole invoker)
       don't currently support authentication.  Not sure what the bug is quite yet.
