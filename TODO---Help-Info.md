@@ -5,6 +5,7 @@
         + Axis2
         + Jenkins
         + WebSphere
+        + Railo
 * JBoss
     - Several of the deployers that run serialized Java requests (bsh, webconsole invoker)
       don't currently support authentication.  Not sure what the bug is quite yet.
