@@ -1,6 +1,6 @@
 ## TODO
 * General
-    - Payload obfuscator; primarily for WARs (target 0.3)
+    - Payload obfuscator; primarily for WARs (target 0.2 ; switching to java/jsp_reverse_shell_tcp)
     - Undeployers (target 0.2)
     - SOCKS proxy support (waiting on requests) (target unknown)
     - Additional platforms:
