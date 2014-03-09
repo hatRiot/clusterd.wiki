@@ -12,7 +12,7 @@
 * Coldfusion
     - Deployers
           + probe.cfm deployer (target 0.2.1)
-    - Other exploits, i.e. anything on exploit-db (target 0.2.1)
+    - Implement flex XXE for 7.x/8.x/9.x (target 0.3)
     - Figure out how to implement the SMB hash retrieval method
     - Implement the hash retrieval auxiliary module into the authentication process (especially for CF6)
 * Weblogic
