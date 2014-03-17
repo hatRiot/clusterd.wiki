@@ -6,6 +6,7 @@
         + Jenkins
         + WebSphere
         + Railo (target 0.3)
+        + Glassfish (target 0.3)
     - Write a fuze.cfml equivalent for JSP
     - Meterpreter reverse shell JSP
 * JBoss
