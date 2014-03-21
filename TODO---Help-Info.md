@@ -9,6 +9,7 @@
         + Glassfish (target 0.3)
     - Write a fuze.cfml equivalent for JSP
     - Meterpreter reverse shell JSP
+    - Platform-specific wiki entries as in-depth exploitation guides
 * JBoss
     - Several of the deployers that run serialized Java requests (bsh, webconsole invoker)
       don't currently support authentication.  Not sure what the bug is quite yet.
