@@ -18,8 +18,6 @@
           + probe.cfm deployer (target 0.2.1)
     - Implement flex XXE for 7.x/8.x/9.x (target 0.3)
     - Figure out how to implement the SMB hash retrieval method
-    - Implement the hash retrieval auxiliary module into the authentication process
-    - Implement fetch & decode/decrypt for older hashes fetched via directory traversal
     - Fetch connected database credentials via LFI
 * Weblogic
     - Fingerprints for older versions
