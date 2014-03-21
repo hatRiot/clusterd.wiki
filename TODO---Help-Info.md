@@ -22,6 +22,8 @@
 * Weblogic
     - Fingerprints for older versions
     - Need to test deployer against other versions
+* Railo
+    - Plugin deployer
 
 ## Information
 * _WebLogic shows not supported, with debug message_```WebLogic libraries not found, disabling platform```
