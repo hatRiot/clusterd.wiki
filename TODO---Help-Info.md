@@ -19,8 +19,6 @@
     - Deployers
           + probe.cfm deployer (target 0.2.1)
     - Implement flex XXE for 7.x/8.x/9.x (target 0.3)
-    - Figure out how to implement the SMB hash retrieval method
-    - Fetch connected database credentials via LFI
 * Weblogic
     - Fingerprints for older versions
     - Need to test deployer against other versions
