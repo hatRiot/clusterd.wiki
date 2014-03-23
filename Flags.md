@@ -154,6 +154,12 @@ List all auxiliary modules currently available in clusterd.  Some auxiliary modu
 
 This flag can be used to generate a reverse shell payload.  Though limited, this flag can be used to quickly generate a reverse shell and deploy it to the remote server.  This flag uses [platform]/shell/reverse_tcp for Tomcat and JBoss, and java/jsp_shell_reverse_tcp for Coldfusion.  The required arguments are the host and port to send the connection to, where a listener should already be initialized.  The generated file will be named "shell.war" or "shell.jsp" and exist in the root clusterd directory.
 
+        --discover [discovery_file]
+                        Attempt to discover application servers using the
+                        specified nmap gnmap output (use -sV when scanning)
+
+Using the output of an nmap `-sV -oG` scan, we can attempt to discover application servers on all open HTTP ports.  This option will scan all hosts and open, HTTP-based ports parsed out of an nmap gnmap file (specified by -oG).  The benefit of this is coverage of any non-standard instances of application servers across multiple hosts, ensuring only open and relevant ports are probed.  This option should be used with no other flags specified: `./clusterd.py --discover subnet_scan.g`
+
 		-d                    Enable debug output
 
 Enables debugging output, such as HTTP request information, internal state information, and more.  There is currently only one level of debugging.
