@@ -10,7 +10,6 @@
     - Write a fuze.cfml equivalent for JSP
     - Meterpreter reverse shell JSP
     - Clean up authentication for multi-stage deployers/aux modules
-    - Discovery mode that takes nmap XML output for testing open ports
     - Platform-specific wiki entries as in-depth exploitation guides
 * JBoss
     - Several of the deployers that run serialized Java requests (bsh, webconsole invoker)
