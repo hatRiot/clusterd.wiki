@@ -39,6 +39,7 @@ $ ./clusterd.py -i 192.168.1.102 -a tomcat
 	
 As shown, clusterd will iterate over all fingerprints for the selected platform and provide the results.  If other flags were specified, then these would've been passed off for further processing.  clusterd aims to be highly configurable in its fingerprinting and interactions with the remote system.
 
+You can find a brief video walkthrough of clusterd against a Tomcat server over at [Youtube](https://www.youtube.com/watch?v=swlU8k4V3ss), courtesy of awhitehttr.
 ## Unique Features
 clusterd is unique in many ways, not only in its approach to server exploitation, but in some of its core features.  A brief rundown of some of these features is below:
 
