@@ -18,7 +18,7 @@
     - Deployers
           + probe.cfm deployer (target 0.2.1)
     - Implement flex XXE for 7.x/8.x/9.x (target 0.3)
-    - Implement a log injection shell
+    - Update LFI deployer with support for 9.x/10.x
 * Weblogic
     - Fingerprints for older versions
     - Need to test deployer against other versions
