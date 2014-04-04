@@ -8,7 +8,6 @@
         + Railo (target 0.3)
         + Glassfish (target 0.3)
     - Write a fuze.cfml equivalent for JSP
-    - Clean up authentication for multi-stage deployers/aux modules
     - Platform-specific wiki entries as in-depth exploitation guides
 * JBoss
     - Several of the deployers that run serialized Java requests (bsh, webconsole invoker)
