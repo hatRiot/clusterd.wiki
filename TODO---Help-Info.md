@@ -5,7 +5,6 @@
         + Axis2 (target 0.3)
         + Jenkins
         + WebSphere
-        + Railo (target 0.3)
         + Glassfish (target 0.3)
     - Write a fuze.cfml equivalent for JSP
     - Platform-specific wiki entries as in-depth exploitation guides
@@ -14,7 +13,7 @@
       don't currently support authentication.  Not sure what the bug is quite yet.
 * Coldfusion
     - Deployers
-          + probe.cfm deployer (target 0.2.1)
+          + probe.cfm deployer (target 0.2.2)
     - Implement flex XXE for 7.x/8.x/9.x (target 0.3)
     - Update LFI deployer with support for 9.x/10.x
 * Weblogic
