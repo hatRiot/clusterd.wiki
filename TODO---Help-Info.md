@@ -34,3 +34,7 @@
 * _Where's the ColdFusion undeployer?_
 
   ColdFusion does not deploy applications in the same way that most of the other platforms here do.  Instead of managing a deployed package, clusterd simply writes the payload out to the web root.  There is currently no way to remove all remnants of a deployed payload without direct shell access.
+
+* _How can I change setting N?_
+
+  clusterd stores a majority of it's settings inside of `src/core/state.py`.  If you need to change something like the temp directory location, that can be done here.  Most of these variables can be set via the CLI at runtime, though some cannot.
