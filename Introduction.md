@@ -58,3 +58,7 @@ clusterd is unique in many ways, not only in its approach to server exploitation
 * Password brute forcing 
 
   Many services, such as WebLogic, don't use basic HTTP auth, thereby eliminating the use of HTTP authentication brute forcers, such as Hydra or Medusa.  clusterd is fully capable of brute forcing authentication for all supported platforms using a provided wordlist and username.  Also included are many default credentials for these platforms, so clusterd may even be able to guess credentials without you even knowing.
+
+* Support for exotic application servers
+
+  Because of clusterd's architecture, it's fairly trivial to add support for other servers.  clusterd currently supports Railo and Weblogic, two servers not supported in any other tool.  More servers (see TODO) will be added in time.
