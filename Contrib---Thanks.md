@@ -1,13 +1,13 @@
 Developers:
 
     Bryan Alexander (@dronesec)
+    Stephen Breen (@breenmachine)
 
 Special thanks to:
 
     Darren Martyn (@info_dox)
     Craig Freyman (@cd1zz)
     Brian Wallace (@botnet_hunter)
-    Stephen Breen (@breenmachine)
 
 Got bugs?  Please open a new issue on Github.
 
