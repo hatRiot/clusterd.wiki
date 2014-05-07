@@ -2,7 +2,6 @@
 * General
     - SOCKS proxy support (waiting on requests) (target unknown)
     - Additional platforms:
-        + Axis2 (target 0.3)
         + Jenkins
         + WebSphere (target 0.3)
         + Glassfish (target 0.3)
@@ -22,9 +21,9 @@
 * Railo
     - Drop 0days
 * Axis2
-    - REST deployer
-    - Public vulnerabilities (1.4.1 LFI)
-    - Doesn't run JSP files, so we'll need a java web shell
+    - REST deployer (target 0.3)
+    - Public vulnerabilities (1.4.1 LFI) (target 0.3)
+    - Doesn't run JSP files, so we'll need a java web shell (target 0.3)
 
 ## Information
 * _WebLogic shows not supported, with debug message_```WebLogic libraries not found, disabling platform```
