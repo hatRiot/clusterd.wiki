@@ -15,7 +15,7 @@ Clusterd supports deployment to Axis2 when administrative credentials are known,
 
 
 To generate a payload, simply run:
-* sudo python clusterd.py -a axis2 --gen-payload localhost:4444
+* sudo python clusterd.py -o windows -a axis2 --gen-payload localhost:4444
 
 
 To deploy and invoke:
