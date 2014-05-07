@@ -1,4 +1,4 @@
-Research on WebSphere is ongoing. Currently there are no known pre-authentication vulnerabilities, however weak credentials are often observer 'in the wild'. If access to the administrative interfaces can be gained, remote code execution is possible by deploying a malicious web application (similar to Tomcat/JBoss).
+Research on WebSphere is ongoing. Currently there are no known pre-authentication vulnerabilities, however weak credentials are often observered 'in the wild'. If access to the administrative interfaces can be gained, remote code execution is possible by deploying a malicious web application (similar to Tomcat/JBoss).
 
 ## Administrative Interfaces
 
