@@ -4,7 +4,7 @@
     - Additional platforms:
         + Axis2 (target 0.3)
         + Jenkins
-        + WebSphere
+        + WebSphere (target 0.3)
         + Glassfish (target 0.3)
     - Write a fuze.cfml equivalent for JSP
     - Platform-specific wiki entries as in-depth exploitation guides
@@ -20,7 +20,11 @@
     - Fingerprints for older versions
     - Need to test deployer against other versions
 * Railo
-    - Plugin deployer
+    - Drop 0days
+* Axis2
+    - REST deployer
+    - Public vulnerabilities (1.4.1 LFI)
+    - Doesn't run JSP files, so we'll need a java web shell
 
 ## Information
 * _WebLogic shows not supported, with debug message_```WebLogic libraries not found, disabling platform```
