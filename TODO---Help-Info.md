@@ -21,7 +21,6 @@
     - Drop 0days
 * Axis2
     - REST deployer (target 0.3)
-    - Public vulnerabilities (1.4.1 LFI) (target 0.3)
     - Doesn't run JSP files, so we'll need a java web shell (target 0.3)
 
 ## Information
