@@ -1,27 +1,5 @@
 ## TODO
-* General
-    - SOCKS proxy support (waiting on requests) (target unknown)
-    - Additional platforms:
-        + Jenkins
-        + WebSphere (target 0.3)
-        + Glassfish (target 0.3)
-    - Write a fuze.cfml equivalent for JSP
-* JBoss
-    - Several of the deployers that run serialized Java requests (bsh, webconsole invoker)
-      don't currently support authentication.  Not sure what the bug is quite yet.
-* Coldfusion
-    - Deployers
-          + probe.cfm deployer (target 0.2.2)
-    - Implement flex XXE for 7.x/8.x/9.x (target 0.3)
-    - Update LFI deployer with support for 9.x/10.x
-* Weblogic
-    - Fingerprints for older versions
-    - Need to test deployer against other versions
-* Railo
-    - Drop 0days
-* Axis2
-    - REST deployer (target 0.3)
-    - Doesn't run JSP files, so we'll need a java web shell (target 0.3)
+All todo lists are managed on Trello via a public board (https://trello.com/b/Bwcmrsyd/clusterd)
 
 ## Information
 * _WebLogic shows not supported, with debug message_```WebLogic libraries not found, disabling platform```
