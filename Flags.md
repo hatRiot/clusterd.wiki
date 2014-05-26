@@ -152,7 +152,7 @@ List all auxiliary modules currently available in clusterd.  Some auxiliary modu
 
 		--gen-payload [host:port] for reverse connection 	Generate a reverse shell payload
 
-This flag can be used to generate a reverse shell payload.  Though limited, this flag can be used to quickly generate a reverse shell and deploy it to the remote server.  This flag uses [platform]/shell/reverse_tcp for Tomcat and JBoss, and java/jsp_shell_reverse_tcp for Coldfusion.  The required arguments are the host and port to send the connection to, where a listener should already be initialized.  The generated file will be named "shell.war" or "shell.jsp" and exist in the root clusterd directory.
+This flag can be used to generate a reverse shell payload.  Though limited, this flag can be used to quickly generate a reverse shell and deploy it to the remote server.  This flag uses java/jsp_shell_reverse_tcp for all platforms except for Axis2, which uses the Java meterpreter.  The required arguments are the host and port to send the connection to, where a listener should already be initialized.  The generated file will be named "shell.war" or "shell.jsp" and exist in the root clusterd directory.
 
         --discover [discovery_file]
                         Attempt to discover application servers using the
