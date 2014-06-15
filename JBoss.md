@@ -50,7 +50,7 @@ The goal when attacking a JBoss server is to "deploy" (upload) a malicious WAR o
 The first step in attacking these exposed interfaces is to pick which one we want to go after. In clusterd, the available "deployer" options can be listed with:
 
 ```
-./clusterd.py --deploy-list
+./clusterd.py --deployer-list
 ```
 
 Simply match the output of this command with one of the available interfaces discovered in the previous step.
