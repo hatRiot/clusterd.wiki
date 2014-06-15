@@ -1,5 +1,7 @@
 What follows is an exhaustive breakdown of every flag currently supported.  These are listed as they appear in the help string.
 
+### Connection
+
 	    -i [ip address]       Server address
 
 Specifies the remote host to connect to and scan.  If a FQDN is given, clusterd will attempt to resolve this.  Currently only IPv4 addresses are accepted, but this may change over time.
@@ -32,6 +34,7 @@ When submitting HTTP requests, clusterd will, by default, use the Requests libra
 
 This enables SSL to the remote host, i.e. HTTP -> HTTPS.
 
+## Remote Host
 		-a [jboss|coldfusion|weblogic|tomcat]	Hint at remote host service
 
 By hinting at the remote platform to check for, clusterd will only check fingerprints for this specific platform.  Without it, all checks will be made until a valid fingerprint is found.
@@ -56,6 +59,7 @@ Fingerprint the platform's auxiliary modules against the remote host.  This will
 
 Specify the architecture of the remote host.  Primarily used for payload generation.
 
+## Deploy
 		--deploy [file]       Deploy to the discovered service
 
 Deploy a local file to a remote host.  This setting accepts either a relative or absolute path to the file to deploy.
@@ -80,6 +84,7 @@ clusterd supports bruteforcing credentials.  By default, the default user used i
 
 This option accepts a relative or absolute path to a password list, one per line, for use in brute forcing credentials on a remote platform.  This will only be invoked once clusterd encounters a scenario in which it cannot authenticate with default or user-provided credentials.
 
+## JBoss
 		--jb-info             Dump host information
 
 For use on JBoss servers, this option will dump host and JVM information about the remote host.  This option will require valid credentials if the jmx-console is locked down.  An example of this run can be seen below:
@@ -114,10 +119,12 @@ List all deployed applications on the remote JBoss server.  This will require va
 
 Using a clever UNC trick, this module will force the remote JBoss server to initiate a URL load of a UNC path (\\your-ip\path), thus forcing the remote host to send its encrypted NTLM hash.  clusterd supports obtaining both NTLMv1 and NTLMv2 hashes.  This option requires root/sudo privileges to run as clusterd instantiates a CIFS listener on port 445.
 
+## Coldfusion
 	 	--cf-info             Dump host information
 
 Like ```--jb-info```, this module will fetch host information about the remote ColdFusion server.  This currently does not support the RDS bypass vulnerability, and thusly requires authentication.
 
+## WebLogic
 		--wl-info             Gather WebLogic info
 
 Like ```--jb-info```, this module will fetch host information about the remote Weblogic server.
@@ -130,6 +137,7 @@ List all deployed applications on the remote WebLogic server.
 
 This module works the same way as the ```--jb-smb``` module.
 
+## Tomcat
 		--tc-info             Gather Tomcat info
 
 Like ```--jb-info```, this module will fetch host information about the remote Tomcat server.
@@ -142,7 +150,8 @@ List all deployed applications on the remote Tomcat server.
 
 This module works the same way as the ```--jb-smb``` module.  Some of the older Tomcat instances have issues with UNC paths, so until that's resolved, only versions 5.5 and up are supported.
 
-		--deploy-list         List all available deployers
+## Miscellaneous
+		--deployer-list         List all available deployers
 
 List all deployers currently available in clusterd, along with what versions they're applicable to.  The format of the dump is: Interface (deployer name [supported versions])
 
