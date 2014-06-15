@@ -76,6 +76,10 @@ By default, clusterd will select the first deployer applicable to the discovered
 
 Once a payload has been deployed, you can automatically invoke the payload.  This is useful in scenarios where a reverse shell payload is deployed and the Metasploit handler has already been initialized.
 
+        --rand-payload
+
+When deploying a payload, this flag may be used to obfuscate the payload name.  For example, if `shell.war` is being deployed and the `--rand-payload` flag is provided, clusterd will randomly generate a new payload name.  This is especially useful when using custom payloads with alarming names, such as `meterpreter_shell.war` or `backdoor.war`.
+
 		-b [user]             Brute force credentials for user [admin]
 
 clusterd supports bruteforcing credentials.  By default, the default user used is admin.  This option supports setting a different user account name to brute force.
