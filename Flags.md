@@ -154,6 +154,24 @@ List all deployed applications on the remote Tomcat server.
 
 This module works the same way as the ```--jb-smb``` module.  Some of the older Tomcat instances have issues with UNC paths, so until that's resolved, only versions 5.5 and up are supported.
 
+## Railo
+        --rl-info             Dump host information
+
+Fetch host information about the remote Railo server.
+
+        --rl-smb              Obtain SMB hash
+
+Works just like `--jb-smb`.
+
+## Axis2
+        --ax-info             Dump host information
+
+Fetch host information about the remote Axis2 server.
+
+        --ax-list             List deployed services
+
+Axis2 does not have the concept of an "application", but instead of a service.  This will list all available services on the remote server.
+
 ## Miscellaneous
 		--deployer-list         List all available deployers
 
@@ -172,6 +190,10 @@ This flag can be used to generate a reverse shell payload.  Though limited, this
                         specified nmap gnmap output (use -sV when scanning)
 
 Using the output of an nmap `-sV -oG` scan, we can attempt to discover application servers on all open HTTP ports.  This option will scan all hosts and open, HTTP-based ports parsed out of an nmap gnmap file (specified by -oG).  The benefit of this is coverage of any non-standard instances of application servers across multiple hosts, ensuring only open and relevant ports are probed.  This option should be used with no other flags specified: `./clusterd.py --discover subnet_scan.g`
+
+        --listen [adapter]    Adapter to listen on when needed
+
+Some of clusterd's deployers need to make a connection back to retrieve a payload or file for deployment; this flag can be used to set the adapter to listen on.  Otherwise, clusterd will select the first available adapter.
 
 		-d                    Enable debug output
 
