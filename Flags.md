@@ -88,98 +88,14 @@ clusterd supports bruteforcing credentials.  By default, the default user used i
 
 This option accepts a relative or absolute path to a password list, one per line, for use in brute forcing credentials on a remote platform.  This will only be invoked once clusterd encounters a scenario in which it cannot authenticate with default or user-provided credentials.
 
-## JBoss
-		--jb-info             Dump host information
-
-For use on JBoss servers, this option will dump host and JVM information about the remote host.  This option will require valid credentials if the jmx-console is locked down.  An example of this run can be seen below:
-
-``` 
- [2014-02-07 11:38PM] Fingerprinting completed.
- [2014-02-07 11:38PM] Attempting to retrieve JBoss info...
- [2014-02-07 11:38PM] 	ActiveThreadCount: 49
- [2014-02-07 11:38PM] 	OSArch: amd64
- [2014-02-07 11:38PM] 	AvailableProcessors: 1
- [2014-02-07 11:38PM] 	MaxMemory: 518979584
- [2014-02-07 11:38PM] 	HostAddress: 192.168.1.102
- [2014-02-07 11:38PM] 	JavaVersion: 1.7.0_45
- [2014-02-07 11:38PM] 	OSVersion: 6.1
- [2014-02-07 11:38PM] 	TotalMemory: 129957888
- [2014-02-07 11:38PM] 	JavaVendor: Oracle Corporation
- [2014-02-07 11:38PM] 	ActiveThreadGroupCount: 7
- [2014-02-07 11:38PM] 	FreeMemory: 64368296
- [2014-02-07 11:38PM] 	OSName: Windows 7
- [2014-02-07 11:38PM] 	HostName: bryan-PC
- [2014-02-07 11:38PM] 	JavaVMVersion: 24.45-b08
- [2014-02-07 11:38PM] 	JavaVMVendor: Oracle Corporation
- [2014-02-07 11:38PM] 	JavaVMName: Java HotSpot(TM) 64-Bit Server VM
- [2014-02-07 11:38PM] Finished at 2014-02-07 11:38PM
-```
-
-		--jb-list             List deployed WARs
-
-List all deployed applications on the remote JBoss server.  This will require valid credentials if the jmx-console is locked down.
-
-		--jb-smb              Obtain SMB hash
-
-Using a clever UNC trick, this module will force the remote JBoss server to initiate a URL load of a UNC path (\\your-ip\path), thus forcing the remote host to send its encrypted NTLM hash.  clusterd supports obtaining both NTLMv1 and NTLMv2 hashes.  This option requires root/sudo privileges to run as clusterd instantiates a CIFS listener on port 445.
-
-## Coldfusion
-	 	--cf-info             Dump host information
-
-Like ```--jb-info```, this module will fetch host information about the remote ColdFusion server.  This currently does not support the RDS bypass vulnerability, and thusly requires authentication.
-
-## WebLogic
-		--wl-info             Gather WebLogic info
-
-Like ```--jb-info```, this module will fetch host information about the remote Weblogic server.
-
-		--wl-list             List deployed apps
-
-List all deployed applications on the remote WebLogic server.  
-
-		--wl-smb              Obtain SMB hash
-
-This module works the same way as the ```--jb-smb``` module.
-
-## Tomcat
-		--tc-info             Gather Tomcat info
-
-Like ```--jb-info```, this module will fetch host information about the remote Tomcat server.
-
-		--tc-list             List deployed WARs
-
-List all deployed applications on the remote Tomcat server.
-
-		--tc-smb              Obtain SMB hash
-
-This module works the same way as the ```--jb-smb``` module.  Some of the older Tomcat instances have issues with UNC paths, so until that's resolved, only versions 5.5 and up are supported.
-
-## Railo
-        --rl-info             Dump host information
-
-Fetch host information about the remote Railo server.
-
-        --rl-smb              Obtain SMB hash
-
-Works just like `--jb-smb`.
-
-## Axis2
-        --ax-info             Dump host information
-
-Fetch host information about the remote Axis2 server.
-
-        --ax-list             List deployed services
-
-Axis2 does not have the concept of an "application", but instead of a service.  This will list all available services on the remote server.
-
 ## Miscellaneous
 		--deployer-list         List all available deployers
 
 List all deployers currently available in clusterd, along with what versions they're applicable to.  The format of the dump is: Interface (deployer name [supported versions])
 
-		--aux-list            List all available exploits
+		--aux-list [platform]           List all available exploits
 
-List all auxiliary modules currently available in clusterd.  Some auxiliary modules, such as platform-specific vulnerabilities, do not show up under --help.  This is by design to prevent unnecessary clutter.
+List auxiliary modules currently available in clusterd.  If no platform is provided, all platform auxiliary modules will be listed.  This flag also accepts a single argument, platform, which then only print a specific platform's modules.
 
 		--gen-payload [host:port] for reverse connection 	Generate a reverse shell payload
 
