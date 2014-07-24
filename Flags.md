@@ -89,13 +89,13 @@ clusterd supports bruteforcing credentials.  By default, the default user used i
 This option accepts a relative or absolute path to a password list, one per line, for use in brute forcing credentials on a remote platform.  This will only be invoked once clusterd encounters a scenario in which it cannot authenticate with default or user-provided credentials.
 
 ## Miscellaneous
-		--deployer-list         List all available deployers
+		--deployer-list [platform]         List all available deployers
 
-List all deployers currently available in clusterd, along with what versions they're applicable to.  The format of the dump is: Interface (deployer name [supported versions])
+List deployers currently available in clusterd, along with what versions they're applicable to.  The format of the dump is: Interface (deployer name [supported versions]).  This flag also accepts a single argument, platform, which then only prints a specific platform's modules.
 
 		--aux-list [platform]           List all available exploits
 
-List auxiliary modules currently available in clusterd.  If no platform is provided, all platform auxiliary modules will be listed.  This flag also accepts a single argument, platform, which then only print a specific platform's modules.
+List auxiliary modules currently available in clusterd.  If no platform is provided, all platform auxiliary modules will be listed.  This flag also accepts a single argument, platform, which then only prints a specific platform's modules.
 
 		--gen-payload [host:port] for reverse connection 	Generate a reverse shell payload
 
