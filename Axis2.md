@@ -41,7 +41,7 @@ The service_upload deployer uses the Axis2 web interface to upload a payload. Ax
 * set LHOST x.x.x.x
 * exploit
 
-5. Invoke the service by accessing <nowiki>http://host:port/axis2/services/shell</nowiki>
+5. Invoke the service by accessing <nowiki>http://host:port/axis2/services/shell</nowiki>. (Note: versions < 1.6 require an explicit invocation of run: <nowiki>http://host:port/axis2/services/shell/run</nowiki>)
 
 ###Attacking Axis2 Web Services
 Attacking webservices is a subject on its own, however the following may be helpful when gathering information on Axis2 web services:
